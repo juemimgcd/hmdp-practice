@@ -1,4 +1,10 @@
 package com.hmdp.service;
 
-public class ShopTypeService {
+import com.hmdp.entity.ShopType;
+
+import java.util.List;
+
+public interface ShopTypeService {
+
+    List<ShopType> getTypeList();
 }

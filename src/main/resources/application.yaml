@@ -1,3 +1,32 @@
+server:
+  port: 8081
 spring:
   application:
-    name: hmdp-practice
+    name: hmdp
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/hmdp?useSSL=false&connectionTimeZone=%2B08:00
+    hikari:
+      connection-init-sql: "SET time_zone = '+08:00'"
+    username: ${HMDP_DB_USER:root}
+    password: ${HMDP_DB_PASSWORD:}
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: ${HMDP_REDIS_PASSWORD:}
+      lettuce:
+        pool:
+          max-active: 10
+          max-idle: 10
+          min-idle: 1
+          time-between-eviction-runs: 10s
+  jackson:
+    default-property-inclusion: non_null # 序列化时省略值为 null 的字段
+mybatis-plus:
+  type-aliases-package: com.hmdp.entity # 别名扫描包
+logging:
+  level:
+    com.hmdp: debug
+hmdp:
+  upload-dir: ${HMDP_UPLOAD_DIR:./uploads}
